@@ -58,8 +58,7 @@ index.html  about.html  contact.html  signup.html  login.html
 dashboard.html  shop.html  product.html  cart.html  wishlist.html  orders.html  profile.html
 css/style.css        ← shared styles (landing pages + auth pages)
 css/dashboard.css    ← dashboard-only styles
-js/helpers.js        ← functions many pages share (getProducts, formatPrice, getCurrentUser...)
-js/...               ← one JS file per page (shop.js, cart.js, ...)
+js/...               ← one JS file per page (index.js, shop.js, cart.js, ...)
 ```
 
 Keep every HTML file in the **same folder** (no sub-folders for pages). That way every page
@@ -305,17 +304,17 @@ There are 24 products, 6 in each category. Each one looks like this:
 - `price` is in **Naira** as a plain number. Show it as `₦85,000` using `toLocaleString()`.
 - `category` is one of `electronics`, `fashion`, `home`, `beauty`.
 - `stock: 0` means **out of stock** (product id 5 is out of stock, so test with it).
-- **Do not change this file.** Read it with `fetch` + `async/await`:
+- **Do not change this file.** Read it with `fetch`:
 
 ```js
-async function getProducts() {
-  const response = await fetch("data/products.json");
-  const products = await response.json();
-  return products;
-}
+fetch("data/products.json")
+  .then((response) => response.json())
+  .then((products) => {
+    // use the products here
+  });
 ```
 
-(Add `try/catch` and check `response.ok`, like we did in the fetch lessons.)
+(Add `.catch()` and check `response.ok`, like we did in the fetch lessons.)
 
 ### Users: saved in `localStorage`
 
@@ -366,7 +365,7 @@ Each order (newest order goes **first** in the array):
 > ⚠️ **Important:** saving passwords in `localStorage` is **only OK for learning**. Real websites
 > never do this. They use a server and encrypt passwords.
 
-Write small helper functions so you don't repeat yourself, for example:
+Write small functions for jobs you do often, for example:
 
 ```js
 getUsers()               // read the users array from localStorage (or [] if empty)
@@ -407,7 +406,7 @@ This project is about **arrays** and the **DOM**. Your code must use all of thes
 
 | JavaScript | Where you will use it |
 |---|---|
-| `fetch` + `async/await` + `try/catch` | Loading `products.json` |
+| `fetch` + `.then()` + `.catch()` | Loading `products.json` |
 | `map()` + `join("")` | Turning products / cart items / orders into HTML |
 | `filter()` | Featured products, category filter, search, removing from cart / wishlist, deleting an account |
 | `find()` | Login, product details page, finding an item in the cart |
@@ -586,8 +585,6 @@ being a developer. Look them up on **MDN** (developer.mozilla.org) or **W3School
 | `JSON.stringify` / `JSON.parse` | "MDN JSON.stringify" | localStorage can only save **text** |
 | `URLSearchParams` | "MDN URLSearchParams get" | Reading `?id=7` and `?category=fashion` |
 | `window.location.href` | "MDN window.location" | Moving to another page with JavaScript |
-| `new Set()` | "MDN Set remove duplicates array" | Making the category list from the data |
-| Spread on objects `{ ...obj }` | "MDN spread syntax object" | Copying a product and adding `qty` |
 | `toLocaleString()` | "MDN Number toLocaleString" | `85000` → `85,000` |
 | `toLocaleDateString()` | "MDN toLocaleDateString options" | `9 Nov 2026`, `Monday, 9 November 2026` |
 | `localeCompare()` | "MDN localeCompare sort strings" | Sorting names A → Z |

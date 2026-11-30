@@ -18,7 +18,7 @@ frontend project/
 └── cartly-solution/      ← YOUR reference solution (don't share until after marking)
     ├── 12 HTML pages
     ├── css/style.css, css/dashboard.css
-    ├── js/helpers.js + one file per page
+    ├── js/ (one file per page)
     ├── data/, images/    ← copies of the starter assets
 ```
 
@@ -32,12 +32,16 @@ To reset, open DevTools → Application → Local Storage and clear it.
 
 The JavaScript stays within what's in `web development/`: functions, DOM, events, form
 validation (like `form.js`), `map` / `filter` / `reduce` / `find` / `some` / `sort` / `slice`
-(array-methods-class), and `fetch` + `async/await` + `try/catch` (fetch-api-class).
+(array-methods-class), and `fetch` + `.then()` + `.catch()` (fetch-api-class).
+Each page in the solution has its own JavaScript file with every function it uses, so some
+functions (such as the login check and the sidebar code) are repeated across files. If you
+change one of them, change it in every file that has it.
+
 The accordion, modal, sidebar and nav toggle match the `practice/` projects
 (questions, modal, side-bar, nav-bar).
 
 A few things are **new on purpose**, and the brief lists them under "Things to research":
-`localStorage` + `JSON`, `URLSearchParams`, `new Set()`, object spread, `closest()` / `dataset`
+`localStorage` + `JSON`, `URLSearchParams`, `closest()` / `dataset`
 (event delegation), `toLocaleString`, `localeCompare` and `confirm()`.
 It's worth giving a 20-minute intro to **localStorage + JSON** before week 2, since
 everything in the dashboard depends on it.
@@ -68,7 +72,7 @@ For a shorter course, make **Wishlist** and **Profile → Delete account / Chang
 | **Shop** | 15 | Cards built from data; search, category and sort work **together**; out-of-stock handling; URL category |
 | **Cart & checkout** | 15 | Qty limits, remove / clear, correct subtotal / VAT / delivery / total, checkout creates an order |
 | **Orders, wishlist, overview, profile** | 10 | Tabs + modal + status change; wishlist toggle; stats correct; profile updates |
-| **Code quality** | 10 | Clear names, no copy-paste of the same logic everywhere (shared helpers), comments, indentation, no console errors |
+| **Code quality** | 10 | Clear names, small functions, comments, indentation, no console errors |
 
 **Quick test script for marking (about 5 minutes per student):**
 
