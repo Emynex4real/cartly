@@ -1,14 +1,14 @@
 # Cartly: Frontend Final Project
 
 An online shopping website built with **HTML, CSS and JavaScript only**. It has landing pages,
-sign up / log in, and a shopping dashboard (shop, product details, cart, wishlist, orders, profile).
+sign up / log in, and a shopping dashboard (products, search and a cart).
 Everything is saved in the browser with `localStorage`.
 
 ## Folders
 
 | Folder | What it is |
 |---|---|
-| [`cartly-starter/`](cartly-starter/) | **Students start here.** The project brief ([README](cartly-starter/README.md)), designs, images and product data. |
+| [`cartly-starter/`](cartly-starter/) | **Students start here.** The project brief ([README](cartly-starter/README.md)), guide files (HTML, CSS and JS with step-by-step comments), designs, images and product data. |
 | [`cartly-solution/`](cartly-solution/) | The finished reference website. |
 | [`TEACHER-GUIDE.md`](TEACHER-GUIDE.md) | Schedule, marking rubric and common mistakes. |
 

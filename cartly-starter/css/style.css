@@ -1,0 +1,226 @@
+/* =========================================================
+   CARTLY - MAIN STYLESHEET
+   Used by every page (landing pages, auth pages and dashboard).
+   Dashboard-only styles go in dashboard.css
+
+   HOW TO USE THIS FILE
+   Each section tells you WHAT to style. Write your CSS under
+   the section's comment. Colours, fonts and sizes are in the
+   README (section 8: Style guide). Keep the design images open
+   next to your code.
+   ========================================================= */
+
+
+/* ---------- 1. VARIABLES (colours, fonts, sizes) ----------
+   Make a :root { } rule with a CSS variable for every colour in
+   the style guide, for example --primary: #0e7c66;
+   Also add variables for the card radius (12px), the card
+   shadow and a transition (all 0.3s ease).
+   Read: https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties
+*/
+
+
+
+/* ---------- 2. RESET ----------
+   - box-sizing: border-box, margin: 0 and padding: 0 on everything
+   - body: font-family Poppins, colour --dark, line-height around 1.6
+   - images: display block and max-width 100%
+   - links: no underline. Lists: no bullets.
+   - buttons, inputs, selects, textareas: font: inherit
+*/
+
+
+
+/* ---------- 3. UTILITIES ----------
+   - .container: max-width 1200px, width 90%, margin 0 auto
+   - .section: padding 80px 0. .section-grey: background --bg
+   - .section-title: centred heading (2rem, 700) and grey paragraph
+   - .tag: the small green "pill" label above headings
+*/
+
+
+
+/* ---------- 4. BUTTONS ----------
+   - .btn: green background, white text, 8px radius, hover = primary dark
+   - .btn-outline: white background with a green border and green text
+   - .btn-white: white button (used on the green newsletter / CTA box)
+   - .btn-sm: smaller padding. .btn-block: width 100%
+*/
+
+
+
+/* ---------- 5. LOGO ----------
+   - .logo: flex, the icon and the word "Cartly" side by side,
+     green, bold. The icon is about 36px.
+*/
+
+
+
+/* ---------- 6. NAVBAR ----------
+   - .navbar: white, 76px high, sticky at the top (position: sticky)
+   - .nav-center: flex, logo left, links in the middle, buttons right
+   - .nav-links a.active: green (the link of the current page)
+   - .nav-toggle (hamburger): hidden on big screens
+
+   Mobile menu: .mobile-menu is hidden (display: none).
+   JavaScript adds the class "show-menu", so write a rule for
+   .mobile-menu.show-menu that shows it.
+
+   @media (max-width: 900px): hide .nav-links and the navbar's
+   buttons, show .nav-toggle.
+   Check: design/active-states/mobile-menu-open.jpg
+   Read: https://developer.mozilla.org/en-US/docs/Web/CSS/position
+*/
+
+
+
+/* ---------- 7. PAGE HEADER (About / Contact banner) ----------
+   - .page-header: light green background, centred text,
+     heading 2.5rem
+   - .breadcrumb: "Home / About", Home is a green link
+*/
+
+
+
+/* ---------- 8. HERO (Home) ----------
+   - .hero: light green background
+   - .hero-center: two columns (text left, image right)
+   - h1: 3.25rem, 700. The <span> part is green.
+   - .hero-stats: three numbers in a row, numbers in orange
+   - .hero-img: position relative, image with 24px radius
+   - .hero-badge: the white "Free delivery" card, placed on top of
+     the image with position absolute
+*/
+
+
+
+/* ---------- 9. CATEGORIES (Home) ----------
+   - .categories-grid: 4 columns (use grid and repeat())
+   - .category-card: white card, image on a grey square box,
+     lifts a little on hover
+   Read: https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-columns
+*/
+
+
+
+/* ---------- 10. PRODUCT CARD (Home and Dashboard) ----------
+   - .products-grid: grid of cards
+   - .product-card: white card, border, 12px radius, shadow on hover
+   - .product-img: grey square box (aspect-ratio: 1), image uses
+     object-fit: contain
+   - .badge: small red "Out of stock" label in the top corner
+   - .product-category: small light-grey capital letters
+   - .rating: orange stars
+   - .price: bold
+   - .product-footer: price left, button right
+   Read: https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio
+   Read: https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit
+*/
+
+
+
+/* ---------- 11. FEATURES (Home) ----------
+   - .features-grid: 4 columns
+   - .icon-circle: round light-green circle with a green icon
+     (also used on About and Contact)
+*/
+
+
+
+/* ---------- 12. TESTIMONIALS (Home) ----------
+   - .testimonials-grid: 3 columns of white cards
+   - .person: round photo next to the name and city
+*/
+
+
+
+/* ---------- 13. NEWSLETTER / CTA BAND ----------
+   - .cta: green box, 24px radius, white centred text
+   - .newsletter-form: input and Subscribe button side by side
+   - .newsletter-message: the error or thank-you text under the form
+*/
+
+
+
+/* ---------- 14. ABOUT PAGE ----------
+   - .split: two columns (image and text)
+   - .check-list: list with green tick icons
+   - .values-grid and .value-card: 3 cards (Mission, Vision, Values)
+   - .stats-band: dark box with 4 numbers in orange
+   - .team-grid and .team-card: 4 cards with a round photo
+   - .socials: round icon links (also used in the footer)
+*/
+
+
+
+/* ---------- 15. CONTACT PAGE ----------
+   - .contact-info-grid and .info-card: 4 info cards
+   - .contact-center: image left, form card right
+   - .form-card: white card around the form
+
+   FAQ accordion:
+   - .faq-answer is hidden at first
+   - JavaScript adds the class "open" to the .faq, so write rules for
+     .faq.open .faq-answer (show it) and
+     .faq.open .faq-question i (rotate the + icon 45deg)
+   Check: design/active-states/desktop-faq-open.jpg
+   Read: https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function/rotate
+*/
+
+
+
+/* ---------- 16. FORMS (Contact, Login, Sign up) ----------
+   - .form-group: label above its input, space under it
+   - .form-row: two inputs side by side
+   - .form-control: full width, border, 8px radius, green border on focus
+   - .form-control.invalid: red border (JavaScript adds "invalid")
+   - .error-text: small red text under an input
+
+   Messages:
+   - .alert is hidden at first
+   - .alert.show shows it (JavaScript adds "show")
+   - .alert-error: red. .alert-success: green.
+*/
+
+
+
+/* ---------- 17. AUTH PAGES (Login / Sign up) ----------
+   - .auth-page: two halves, full screen height
+   - .auth-image: photo that covers its half, with .auth-image-text
+     on top of it at the bottom
+   - .auth-form-side: the form, centred
+   - .auth-switch: "Already have an account? Log in"
+   Check: design/desktop-signup.jpg and active-states/desktop-signup-errors.jpg
+*/
+
+
+
+/* ---------- 18. FOOTER ----------
+   - .footer: dark background, light text
+   - .footer-grid: 4 columns (about, Company, Account, Get in touch)
+   - .footer-contact icons: orange
+   - .footer-bottom: line on top, centred copyright text
+*/
+
+
+
+/* ---------- 19. RESPONSIVE ----------
+   Check every page at 375px wide. No sideways scrolling!
+   (See the breakpoints table in the README.)
+
+   @media (max-width: 1024px)
+     4-column grids become 2 columns
+
+   @media (max-width: 768px)
+     hero, .split, contact and auth pages stack into one column,
+     hide .auth-image, hero heading 38px
+
+   @media (max-width: 560px)
+     features, team, footer and .form-row become 1 column,
+     .section padding 56px 0
+
+   @media (max-width: 420px)
+     .products-grid becomes 1 column
+
+   Read: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries
+*/

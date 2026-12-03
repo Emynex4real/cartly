@@ -1,0 +1,53 @@
+/* =========================================================
+   CARTLY - DASHBOARD STYLES
+   Loaded AFTER style.css on the dashboard page, so you can use
+   the variables, buttons and product cards from style.css.
+
+   HOW TO USE THIS FILE
+   Each section tells you WHAT to style. Write your CSS under
+   the section's comment. Check design/desktop-dashboard.jpg
+   and design/mobile-dashboard.jpg.
+   ========================================================= */
+
+
+/* .dashboard-body: grey page background (--bg) */
+
+
+
+/* ---------- 1. TOP BAR ----------
+   - .topbar: white, 76px high, border at the bottom
+   - .topbar-content: flex, logo on the left, Log out on the right
+*/
+
+
+
+/* ---------- 2. PAGE LAYOUT ----------
+   - .dashboard: space at the top and bottom, heading for "Welcome, Ada!"
+   - .dashboard-columns: two columns, products on the left and
+     the cart on the right. The cart column is 320px wide.
+     Tip: grid-template-columns: 1fr 320px;
+   - #search: full width, space under it
+*/
+
+
+
+/* ---------- 3. CART ----------
+   - .cart-box: white card, 12px radius. Try position: sticky so it
+     stays on screen when you scroll.
+   - .cart-item: name and price on the left, remove button on the right
+   - .remove-btn: no background, grey icon that turns red on hover
+   - .cart-total: "Total" left, amount right, bold, line on top
+*/
+
+
+
+/* ---------- 4. RESPONSIVE ----------
+   @media (max-width: 900px)
+     one column, with the cart ABOVE the products
+     Tip: look up the "order" property, or change the grid.
+
+   @media (max-width: 420px)
+     smaller spacing if you need it
+
+   Read: https://developer.mozilla.org/en-US/docs/Web/CSS/order
+*/

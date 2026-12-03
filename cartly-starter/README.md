@@ -1,10 +1,11 @@
 # Cartly: Online Shopping Website (Final Frontend Project)
 
 Build **Cartly**, an online store where people can browse products, sign up, log in and
-shop from their own dashboard.
+fill a shopping cart on their own
+dashboard.
 
 You will use **HTML, CSS and JavaScript only**. There is no backend. Everything a user does
-(signing up, adding to cart, placing orders) is saved in the browser with `localStorage`.
+(signing up, logging in, adding to the cart) is saved in the browser with `localStorage`.
 
 Everything you need is in this folder and on this page: designs, images, product data,
 colours, fonts, icons and the full list of features. Read the whole page once before you
@@ -19,7 +20,7 @@ start coding.
 3. [The pages you will build](#3-the-pages-you-will-build)
 4. [Page-by-page requirements](#4-page-by-page-requirements)
 5. [The data](#5-the-data)
-6. [Shop rules (money, stock, orders)](#6-shop-rules-money-stock-orders)
+6. [Money](#6-money)
 7. [JavaScript you must use](#7-javascript-you-must-use)
 8. [Style guide](#8-style-guide)
 9. [Which image goes where](#9-which-image-goes-where)
@@ -37,12 +38,18 @@ start coding.
 ```
 cartly-starter/
 ├── README.md                ← this page (your project brief)
+├── index.html  about.html  contact.html
+├── signup.html  login.html  dashboard.html
+├── css/
+│   ├── style.css            ← shared styles (landing pages + auth pages)
+│   └── dashboard.css        ← dashboard-only styles
+├── js/                      ← one JS file per page (index.js, login.js, dashboard.js, ...)
 ├── data/
 │   └── products.json        ← 24 products (load them with fetch)
 ├── design/
 │   ├── desktop-*.jpg        ← every page at 1440px wide
 │   ├── mobile-*.jpg         ← every page at 375px wide
-│   └── active-states/       ← open menus, error messages, modal, empty cart...
+│   └── active-states/       ← open menu, open question, sign up error
 └── images/
     ├── logo-mark.svg        ← the logo icon
     ├── favicon.svg          ← the browser tab icon
@@ -51,15 +58,18 @@ cartly-starter/
     └── products/            ← 24 product photos (.webp)
 ```
 
-**Create your own files next to these.** We suggest:
+**The HTML, CSS and JS files are already created for you, but they are empty guides.**
+Each file has comments that tell you **what to build, step by step**:
 
-```
-index.html  about.html  contact.html  signup.html  login.html
-dashboard.html  shop.html  product.html  cart.html  wishlist.html  orders.html  profile.html
-css/style.css        ← shared styles (landing pages + auth pages)
-css/dashboard.css    ← dashboard-only styles
-js/...               ← one JS file per page (index.js, shop.js, cart.js, ...)
-```
+- **HTML files**: the `<head>` is ready (fonts, icons, CSS). The `<body>` has a comment for
+  every section, with the class names and ids you must use.
+- **CSS files**: a comment for every part of the page, telling you what to style.
+- **JS files**: numbered steps. Each step says what to write and links to the MDN page
+  that explains it.
+
+Write your code **under each comment**, one step at a time, and test in the browser before
+moving to the next step. Use the class names and ids from the comments, because your HTML,
+CSS and JavaScript all depend on them.
 
 Keep every HTML file in the **same folder** (no sub-folders for pages). That way every page
 can use the same paths like `images/hero.jpg` and `data/products.json`.
@@ -81,7 +91,7 @@ Open the folder in VS Code and use **Live Server** (right-click `index.html` →
 
 ## 3. The pages you will build
 
-There are **12 pages** in 3 groups.
+There are **6 pages** in 3 groups.
 
 | Group | Page | File | Design |
 |---|---|---|---|
@@ -90,25 +100,14 @@ There are **12 pages** in 3 groups.
 | | Contact | `contact.html` | `desktop-contact.jpg` |
 | **Auth pages** | Sign up | `signup.html` | `desktop-signup.jpg` |
 | | Log in | `login.html` | `desktop-login.jpg` |
-| **Dashboard** (must be logged in) | Overview | `dashboard.html` | `desktop-dashboard-overview.jpg` |
-| | Shop | `shop.html` | `desktop-dashboard-shop.jpg` |
-| | Product details | `product.html?id=3` | `desktop-dashboard-product.jpg` |
-| | Cart | `cart.html` | `desktop-dashboard-cart.jpg` |
-| | Wishlist | `wishlist.html` | `desktop-dashboard-wishlist.jpg` |
-| | Orders | `orders.html` | `desktop-dashboard-orders.jpg` |
-| | Profile | `profile.html` | `desktop-dashboard-profile.jpg` |
+| **Dashboard** (must be logged in) | Dashboard | `dashboard.html` | `desktop-dashboard.jpg` |
 
 Each page also has a `mobile-*.jpg` design.
 
 **How a user moves through the site:**
 
 ```
-Home / About / Contact ──► Sign up ──► Dashboard (Overview)
-                         ► Log in  ──►    ├── Shop ──► Product details
-                                          ├── Cart ──► Checkout ──► Orders
-                                          ├── Wishlist
-                                          ├── Orders
-                                          └── Profile ──► Log out ──► Log in page
+Home / About / Contact ──► Sign up ──► Log in ──► Dashboard ──► Log out ──► Log in
 ```
 
 ---
@@ -130,8 +129,7 @@ Home / About / Contact ──► Sign up ──► Dashboard (Overview)
 
 - [ ] **Hero**: tag, big heading, text, two buttons, three stats, hero image with a small
       "Free delivery" card on top of it.
-- [ ] **Shop by category**: 4 cards. Each card links to `shop.html?category=electronics`
-      (or `fashion`, `home`, `beauty`).
+- [ ] **Shop by category**: 4 cards. Each card links to `dashboard.html`.
 - [ ] **Featured products**: load `products.json` with `fetch`, then use `filter()` to keep
       only products where `featured` is `true` and show them as cards. **Don't type these
       cards in HTML. Build them with JavaScript.**
@@ -167,116 +165,39 @@ Home / About / Contact ──► Sign up ──► Dashboard (Overview)
 ### Sign up (`signup.html`)
 
 - [ ] Two halves: image on the left, form on the right. On mobile the image is hidden.
-- [ ] Fields: full name, email, password, confirm password, "I agree to the Terms" checkbox.
-- [ ] **Eye icon** inside each password box to show / hide the password.
-- [ ] Validation (errors under each input, see `active-states/desktop-signup-errors.jpg`):
-  - Full name: at least 3 characters
-  - Email: valid format
-  - Password: at least 6 characters
-  - Confirm password: must match
-  - Terms must be ticked
-- [ ] If the email is **already used** by another user, show "An account with this email already exists."
-      (use `some()`).
-- [ ] If all is good: save the new user (see [section 5](#5-the-data)), log them in and go to `dashboard.html`.
-- [ ] If someone who is already logged in opens this page, send them to the dashboard.
+- [ ] Fields: full name, email, password.
+- [ ] Show a red message above the form (see `active-states/desktop-signup-errors.jpg`) if:
+  - a box is empty
+  - the password is shorter than 6 characters
+  - the email is **already used** by another user (use `find()`)
+- [ ] If all is good: save the new user (see [section 5](#5-the-data)) and go to `login.html`.
 
 ### Log in (`login.html`)
 
 - [ ] Same layout as Sign up.
-- [ ] Email + password (with eye icon). Show an error if a box is empty.
+- [ ] Email + password. Show a red message if a box is empty.
 - [ ] Use `find()` to look for a user with that email **and** password.
   - Not found → red message "Incorrect email or password."
-  - Found → save their id as the current user, show a green "Welcome back" message, then go
-    to the dashboard after 1 second (`setTimeout`).
+  - Found → save them as the current user and go to the dashboard.
 
-### Every dashboard page
+### Dashboard (`dashboard.html`)
 
-- [ ] **Protected**: if nobody is logged in, send the visitor to `login.html` straight away.
-- [ ] **Sidebar** (left): logo, links with icons (Overview, Shop, Cart, Wishlist, Orders,
-      Profile) and **Log out** at the bottom. The current page's link is highlighted.
-- [ ] **Top bar**: page title, wishlist icon and cart icon, each with a **red number badge**,
-      and the user's **initials** in a green circle plus their name ("Ada Obi" → "AO").
-- [ ] The badges must update straight away when something is added or removed.
-- [ ] **Log out** asks "Are you sure?" (`confirm()`), then logs the user out and goes to the login page.
-- [ ] On screens **900px or smaller**, the sidebar is hidden. The ☰ button slides it in from the left
-      with a dark overlay behind it. Clicking the overlay or the X closes it.
-      See `active-states/mobile-sidebar-open.jpg`.
-- [ ] Clicking **Add to cart** or the **heart** shows a small pop-up message at the bottom
-      ("Added to cart") that disappears after 2 seconds.
+Build it in this order, testing each part before the next.
 
-### Overview (`dashboard.html`)
-
-- [ ] Green welcome banner: "Welcome back, **Ada**!" (first name only) and today's date.
-- [ ] 4 stat cards: **Total orders**, **Total spent** (don't count cancelled orders),
-      **Items in cart**, **Wishlist** count.
-- [ ] **Recent orders**: a table of the newest 3 orders. If there are none, show an empty
-      message with a "Start shopping" button.
-- [ ] **Top rated**: the 4 products with the highest rating.
-- [ ] **Popular right now**: the 4 in-stock products with the most reviews, as product cards.
-
-### Shop (`shop.html`)
-
-- [ ] Search box: filters products **as you type** (by name, not case-sensitive).
-- [ ] Sort dropdown: Featured (original order), Price low → high, Price high → low, Name A → Z, Top rated.
-- [ ] Category buttons: **All**, Electronics, Fashion, Home, Beauty. **Build them from the data**,
-      not by hand. The active one is green.
-- [ ] Search, category and sort must **work together** (e.g. Beauty + "parfum" + price high → low).
-- [ ] "Showing 6 of 24 products" text.
-- [ ] If nothing matches, show a "No products found" message.
-- [ ] If the URL is `shop.html?category=fashion`, start with Fashion selected.
-- [ ] **Product card**: image, heart button, category, name, star rating + number of reviews,
-      price, and a cart button.
-  - Products with `stock: 0` show an **"Out of stock"** badge and a grey, disabled cart button.
-  - A filled red heart means the product is in the wishlist.
-  - Clicking the image or name opens `product.html?id=THE_ID`.
-
-### Product details (`product.html?id=7`)
-
-- [ ] Read the `id` from the URL and use `find()` to get the product.
-- [ ] Show the big image, category, name, stars, price, description and stock
-      ("In stock (18 left)" in green or "Out of stock" in red).
-- [ ] Quantity control (− 1 +). It can't go below 1 or above the stock.
-- [ ] **Add to cart** adds the chosen quantity. **Save** / **Saved** toggles the wishlist.
-- [ ] **You may also like**: up to 4 other products from the **same category**.
-- [ ] If the id doesn't exist (e.g. `?id=999`), show a "Product not found" message.
-
-### Cart (`cart.html`)
-
-- [ ] Each cart line: image, name, price each, quantity control, line total, trash button.
-- [ ] Quantity can't go below 1 or above the stock.
-- [ ] **Clear cart** button (ask first with `confirm()`).
-- [ ] **Order summary**: Subtotal, VAT (7.5%), Delivery, Total (see [section 6](#6-shop-rules-money-stock-orders)).
-- [ ] A note under the total: "Add ₦X more to get free delivery." or "You get free delivery on this order!"
-- [ ] **Checkout** asks for confirmation, then turns the cart into a new **order**, empties the
-      cart and goes to the Orders page.
-- [ ] Empty cart → show the empty message (`active-states/desktop-cart-empty.jpg`).
-
-### Wishlist (`wishlist.html`)
-
-- [ ] Show every saved product as a product card. "You have 4 saved items".
-- [ ] Clicking the heart removes the product from the page straight away.
-- [ ] **Add all to cart** button adds every **in-stock** wishlist item that is not already in the cart.
-- [ ] Empty wishlist → show an empty message.
-
-### Orders (`orders.html`)
-
-- [ ] Tabs: **All (3)**, **Processing (1)**, **Delivered (1)**, **Cancelled (1)** with live counts.
-- [ ] Table: Order ID, Date, Number of items, Total, coloured Status badge, **View** button.
-- [ ] **View** opens a **modal** with the items, the money summary and, for *processing*
-      orders only, two buttons: **Mark as received** (→ delivered) and **Cancel order** (→ cancelled).
-- [ ] The modal closes with the X or by clicking the dark background.
-      See `active-states/desktop-order-modal.jpg`.
-
-### Profile (`profile.html`)
-
-- [ ] Left card: big initials, name, email, phone, address, "Joined 9 Nov 2026",
-      and a red **Delete account** button.
-- [ ] **Personal information** form: full name, email (disabled, can't be changed), phone, address.
-  - Name at least 3 characters. Phone is optional, but if typed it must be 11 digits.
-  - After saving, the new name shows everywhere (top bar, profile card).
-- [ ] **Change password** form: current password, new password, confirm new password.
-  - Current password must be correct. New password at least 6 characters and must match.
-- [ ] **Delete account**: confirm, remove the user from the users array (`filter()`), log out.
+- [ ] **Protected**: if nobody is logged in, send the visitor to `login.html`.
+- [ ] **Top bar** with the logo and a **Log out** button. Log out removes the current user and goes to
+      the login page.
+- [ ] **Welcome heading**: "Welcome, **Ada**!" (first name only).
+- [ ] **Products**: load `products.json` with `fetch` and show every product as a card with its
+      image, name, price and an **Add to cart** button. **Build the cards with JavaScript.**
+- [ ] **Search box**: filters the products **as you type** (by name, not case-sensitive).
+      If nothing matches, show "No products found."
+- [ ] **Add to cart**: puts the product in the cart. If it is already there, say so with `alert()`.
+- [ ] **Your cart**: shows the name and price of each product, with a **remove** button.
+      When it is empty, show "Your cart is empty."
+- [ ] **Total**: the prices in the cart added together. It updates when you add or remove.
+- [ ] The cart is **still there** after you refresh the page, and each user has their **own** cart.
+- [ ] On screens **900px or smaller**, the cart moves **above** the products.
 
 ---
 
@@ -316,87 +237,34 @@ fetch("data/products.json")
 
 (Add `.catch()` and check `response.ok`, like we did in the fetch lessons.)
 
-### Users: saved in `localStorage`
-
-Use **two** keys:
+### Saved in `localStorage`
 
 | Key | What it holds |
 |---|---|
 | `"users"` | An **array** of every user that has signed up (saved with `JSON.stringify`) |
-| `"currentUserId"` | The `id` of the user who is logged in. Remove it on log out. |
+| `"currentUser"` | The user who is logged in. Remove it on log out. |
+| `"cart-"` + email | That user's cart: an **array of products**, e.g. `"cart-ada@mail.com"` |
 
-Each user object should look like this:
+Each user object looks like this:
 
 ```js
 {
-  id: 1731150000000,          // Date.now() when they signed up
-  fullName: "Ada Obi",
+  name: "Ada Obi",
   email: "ada@mail.com",      // save it in lowercase
-  password: "secret123",
-  phone: "",
-  address: "",
-  createdAt: "2026-11-09T10:00:00.000Z",
-  cart: [ { id: 1, qty: 2 }, { id: 13, qty: 1 } ],   // product id + quantity
-  wishlist: [ 7, 19 ],                               // just product ids
-  orders: [ /* see below */ ]
+  password: "secret123"
 }
 ```
-
-Each order (newest order goes **first** in the array):
-
-```js
-{
-  id: "CT-1001",                     // CT-1001, CT-1002, CT-1003 ...
-  date: "2026-11-09T10:00:00.000Z",
-  status: "processing",              // "processing" | "delivered" | "cancelled"
-  items: [
-    { id: 15, name: "Kitchen Blender", image: "images/products/kitchen-blender.webp", price: 55000, qty: 1 }
-  ],
-  subtotal: 55000,
-  vat: 4125,
-  delivery: 0,
-  total: 59125
-}
-```
-
-> **Why copy the name and price into the order?** If the shop changes a price next week,
-> old orders should still show what the customer actually paid.
 
 > ⚠️ **Important:** saving passwords in `localStorage` is **only OK for learning**. Real websites
 > never do this. They use a server and encrypt passwords.
 
-Write small functions for jobs you do often, for example:
-
-```js
-getUsers()               // read the users array from localStorage (or [] if empty)
-saveUsers(users)         // write the users array to localStorage
-getCurrentUser()         // find() the user whose id matches currentUserId
-saveCurrentUser(user)    // put the updated user back into the users array (map) and save
-```
-
 ---
 
-## 6. Shop rules (money, stock, orders)
+## 6. Money
 
-| Rule | Value |
-|---|---|
-| Currency | Naira, e.g. `₦85,000` |
-| VAT | **7.5%** of the subtotal, rounded to the nearest Naira (`Math.round`) |
-| Delivery fee | **₦2,500** |
-| Free delivery | when the subtotal is **₦50,000 or more** |
-| Total | subtotal + VAT + delivery |
-| Max quantity | the product's `stock` |
-| Order IDs | `"CT-" + (1001 + number of orders the user already has)` |
-| New order status | `"processing"` |
+Prices are in Naira, e.g. `₦85,000`. The cart total is all the prices added together.
 
-**Example:** 2 × Wireless Earbuds (₦85,000) + 1 × Red Lipstick (₦8,500)
-
-```
-Subtotal  = 2 × 85,000 + 8,500 = ₦178,500
-VAT       = 178,500 × 0.075   = ₦13,388 (rounded)
-Delivery  = free (over ₦50,000)
-Total     = ₦191,888
-```
+**Example:** Wireless Earbuds (₦85,000) + Red Lipstick (₦8,500) = **₦93,500**
 
 ---
 
@@ -407,21 +275,17 @@ This project is about **arrays** and the **DOM**. Your code must use all of thes
 | JavaScript | Where you will use it |
 |---|---|
 | `fetch` + `.then()` + `.catch()` | Loading `products.json` |
-| `map()` + `join("")` | Turning products / cart items / orders into HTML |
-| `filter()` | Featured products, category filter, search, removing from cart / wishlist, deleting an account |
-| `find()` | Login, product details page, finding an item in the cart |
-| `some()` | "Is this email already taken?" |
-| `includes()` | "Is this product in the wishlist?", search text |
-| `reduce()` | Cart subtotal, cart item count, total spent |
-| `sort()` (on a copy!) | Sorting by price, name and rating, top rated, popular |
-| `slice()` | Newest 3 orders, top 4 products |
-| `forEach()` | Adding listeners to many buttons, "Add all to cart" |
-| `push()` / `unshift()` | Adding to cart / wishlist / users, adding a new order to the front |
-| `addEventListener` | `click`, `submit`, `input`, `change` |
-| `classList` add / remove / toggle | Menus, active buttons, errors, modal |
+| `map()` + `join("")` | Turning products and cart items into HTML |
+| `filter()` | Featured products, search, removing from the cart |
+| `find()` | Checking for a used email, logging in, finding a product |
+| `includes()` | Search |
+| `reduce()` | Cart total |
+| `forEach()` | Adding listeners to many buttons |
+| `push()` | Adding a user, adding to the cart |
+| `addEventListener` | `click`, `submit`, `input` |
+| `classList` add / toggle | Menu, questions, messages |
 | Template literals | Building the HTML for cards |
-| `localStorage` + `JSON` | Saving users, cart, wishlist, orders |
-| `setTimeout` | Redirect after login, hiding the pop-up message |
+| `localStorage` + `JSON` | Saving users and carts |
 
 ---
 
@@ -433,19 +297,16 @@ This project is about **arrays** and the **DOM**. Your code must use all of thes
 |---|---|---|
 | Primary (green) | `#0E7C66` | Buttons, links, active items, logo |
 | Primary dark | `#0A5C4C` | Button hover |
-| Primary light | `#E7F4F1` | Hero background, icon circles, active sidebar link |
+| Primary light | `#E7F4F1` | Hero background, icon circles |
 | Accent (orange) | `#F59E0B` | Stars, stats numbers, footer icons |
 | Dark | `#1F2937` | Headings, main text, footer background |
 | Grey | `#6B7280` | Paragraphs, labels |
 | Light grey | `#9CA3AF` | Category labels on cards |
 | Border | `#E5E7EB` | Card borders, input borders |
 | Background | `#F5F7F6` | Grey sections, dashboard background, image boxes |
-| White | `#FFFFFF` | Cards, navbar, sidebar |
-| Error (red) | `#DC2626` | Error text, badges, delete buttons, hearts |
-| Success | `#16A34A` | Success messages, "In stock" |
-
-Status badges: **Processing** `#FEF3C7` background / `#B45309` text, **Delivered** `#DCFCE7` / `#16A34A`,
-**Cancelled** `#FEE2E2` / `#DC2626`.
+| White | `#FFFFFF` | Cards, navbar, dashboard top bar |
+| Error (red) | `#DC2626` | Error messages, remove button on hover |
+| Success | `#16A34A` | Success messages |
 
 > **Tip:** put the colours in CSS variables at the top of your CSS:
 > ```css
@@ -481,19 +342,19 @@ Status badges: **Processing** `#FEF3C7` background / `#B45309` text, **Delivered
 - Section padding: **80px** top and bottom (56px on mobile).
 - Corner radius: buttons and inputs **8px**, cards **12px**, big images and CTA boxes **24px**.
 - Card shadow (on hover): `0 4px 20px rgba(17, 24, 39, 0.06)`.
-- Navbar and dashboard top bar height: **76px**. Sidebar width: **250px**.
+- Navbar and dashboard top bar height: **76px**. Dashboard cart width: **320px**.
 
 ### Breakpoints (the designs are 1440px and 375px wide)
 
 | Screen width | What changes |
 |---|---|
 | ≤ 1024px | 4-column grids become 2 columns |
-| ≤ 900px | Navbar links → hamburger menu; dashboard sidebar → slide-in menu |
+| ≤ 900px | Navbar links → hamburger menu; dashboard becomes 1 column, with the cart on top |
 | ≤ 768px | Two-column sections (hero, about, contact, auth) stack into one column; auth image is hidden |
 | ≤ 560px | Feature, team, footer and form-row grids become 1 column |
 | ≤ 420px | Product grid becomes 1 column |
 
-**No sideways scrolling on any page at 375px.** Wide tables go inside a box with `overflow-x: auto`.
+**No sideways scrolling on any page at 375px.**
 
 ---
 
@@ -501,7 +362,7 @@ Status badges: **Processing** `#FEF3C7` background / `#B45309` text, **Delivered
 
 | File | Where it goes |
 |---|---|
-| `images/logo-mark.svg` | Logo icon in the navbar, footer, auth pages and sidebar (next to the word **Cartly**) |
+| `images/logo-mark.svg` | Logo icon in the navbar, footer, auth pages and dashboard (next to the word **Cartly**) |
 | `images/favicon.svg` | Browser tab icon: `<link rel="icon" type="image/svg+xml" href="images/favicon.svg" />` |
 | `images/hero.jpg` | Home: hero image (right side) |
 | `images/products/wireless-earbuds.webp` | Home: Electronics category card |
@@ -521,9 +382,7 @@ Status badges: **Processing** `#FEF3C7` background / `#B45309` text, **Delivered
 | `images/contact-support.jpg` | Contact: image next to the form |
 | `images/auth-signup.jpg` | Sign up: left half |
 | `images/auth-login.jpg` | Log in: left half |
-| `images/products/*.webp` | Product cards, product page, cart, wishlist, order modal (the path is in `products.json`) |
-
-The user's profile picture is **not an image**. It is their initials in a green circle, made with JavaScript.
+| `images/products/*.webp` | Product cards (the path is in `products.json`) |
 
 Always write a helpful `alt` text, e.g. `alt="Woman holding shopping bags"`.
 
@@ -554,21 +413,10 @@ Then use an icon like this: `<i class="fa-solid fa-cart-shopping"></i>`.
 | Mission / Vision / Values | `fa-solid fa-bullseye` / `fa-solid fa-eye` / `fa-solid fa-handshake` |
 | Send message button | `fa-solid fa-paper-plane` |
 | FAQ open / close | `fa-solid fa-plus` (rotate it 45° when open) |
-| Show / hide password | `fa-regular fa-eye` / `fa-regular fa-eye-slash` |
-| Sidebar: Overview, Shop, Cart, Wishlist, Orders, Profile, Log out | `fa-house`, `fa-store`, `fa-cart-shopping`, `fa-heart`, `fa-box`, `fa-user`, `fa-right-from-bracket` (all `fa-solid`) |
 | My Dashboard button | `fa-solid fa-gauge` |
-| Wishlist heart: not saved / saved | `fa-regular fa-heart` / `fa-solid fa-heart` |
-| Add to cart button | `fa-solid fa-cart-shopping` |
-| Stat cards: orders, spent, cart, wishlist | `fa-solid fa-box`, `fa-solid fa-wallet`, `fa-solid fa-cart-shopping`, `fa-solid fa-heart` |
-| Search box | `fa-solid fa-magnifying-glass` |
-| Quantity − / + | `fa-solid fa-minus` / `fa-solid fa-plus` |
-| Remove from cart / clear cart / delete account | `fa-solid fa-trash-can` / `fa-solid fa-trash` |
-| Checkout | `fa-solid fa-lock` |
-| Add all to cart | `fa-solid fa-cart-plus` |
-| Back to shop | `fa-solid fa-arrow-left` |
-| In stock / out of stock | `fa-solid fa-circle-check` / `fa-solid fa-circle-xmark` |
-| Empty states | `fa-solid fa-box-open`, `fa-solid fa-cart-shopping`, `fa-regular fa-heart`, `fa-solid fa-magnifying-glass` |
-| Profile details: phone, address, joined | `fa-solid fa-phone`, `fa-solid fa-location-dot`, `fa-solid fa-calendar` |
+| Log out button | `fa-solid fa-right-from-bracket` |
+| "Your cart" heading | `fa-solid fa-cart-shopping` |
+| Remove from cart | `fa-solid fa-trash-can` |
 
 **No emojis in place of icons or images.**
 
@@ -581,20 +429,15 @@ being a developer. Look them up on **MDN** (developer.mozilla.org) or **W3School
 
 | Topic | Search for | You need it for |
 |---|---|---|
-| `localStorage` | "MDN localStorage setItem getItem" | Saving users, cart, orders |
+| `localStorage` | "MDN localStorage setItem getItem" | Saving users and carts |
 | `JSON.stringify` / `JSON.parse` | "MDN JSON.stringify" | localStorage can only save **text** |
-| `URLSearchParams` | "MDN URLSearchParams get" | Reading `?id=7` and `?category=fashion` |
 | `window.location.href` | "MDN window.location" | Moving to another page with JavaScript |
 | `toLocaleString()` | "MDN Number toLocaleString" | `85000` → `85,000` |
-| `toLocaleDateString()` | "MDN toLocaleDateString options" | `9 Nov 2026`, `Monday, 9 November 2026` |
-| `localeCompare()` | "MDN localeCompare sort strings" | Sorting names A → Z |
-| `element.closest()` + `data-*` attributes | "MDN closest", "MDN dataset" | Knowing **which** card button was clicked |
-| Event delegation | "javascript event delegation" | One listener for many cards made by JS |
-| `confirm()` | "MDN window.confirm" | "Are you sure?" pop-ups |
-| Regular expression for email | "javascript validate email regex" | Checking emails |
-| `position: sticky` / `fixed` | "MDN position" | Sticky navbar, fixed sidebar |
+| `data-*` attributes | "MDN dataset" | Knowing **which** card button was clicked |
+| `alert()` | "MDN window.alert" | "Already in your cart" |
+| Regular expression for email | "javascript validate email regex" | Newsletter and contact form |
+| `position: sticky` | "MDN position" | Sticky navbar |
 | CSS Grid `repeat()` / `aspect-ratio` / `object-fit` | "MDN grid-template-columns repeat" | Product grids and square product images |
-| CSS `transform: translateX()` + `transition` | "MDN transform translateX" | Sliding sidebar |
 
 ---
 
@@ -602,19 +445,16 @@ being a developer. Look them up on **MDN** (developer.mozilla.org) or **W3School
 
 Don't try to build everything at once. Finish and test each step before moving on.
 
-1. **Set up.** Create the files and folders, link the CSS, fonts and icons. Write your CSS
+1. **Set up.** Open the starter files and read the comments in each one. Write your CSS
    variables, reset, buttons and container.
 2. **Landing pages (HTML + CSS).** Navbar, footer, Home, About, Contact. Make them responsive.
 3. **Landing page JavaScript.** Hamburger menu, footer year, newsletter, contact form
    validation, FAQ accordion, featured products with `fetch`.
-4. **Sign up and Log in.** Validation, saving users to `localStorage`, logging in, the
-   eye icon, redirects.
-5. **Dashboard layout.** Sidebar, top bar, protecting pages, log out, mobile sidebar.
-6. **Shop.** Product cards from the data, search, categories, sort.
-7. **Cart and wishlist.** Add / remove, badges, product details page, cart page with totals.
-8. **Checkout and orders.** Create orders, orders table, tabs, modal, status changes.
-9. **Overview and profile.** Stats, recent orders, top rated, profile forms, delete account.
-10. **Polish.** Test on mobile, fix spacing, test every empty state and error, clean up your code.
+4. **Sign up and Log in.** Checking the form, saving users to `localStorage`, logging in.
+5. **Dashboard, part 1.** Protect the page, welcome the user, log out.
+6. **Dashboard, part 2.** Product cards from the data, then search.
+7. **Dashboard, part 3.** Add to cart, show the cart, remove, total, save the cart.
+8. **Polish.** Test on mobile, fix spacing, test every error message, clean up your code.
 
 ---
 
@@ -622,15 +462,14 @@ Don't try to build everything at once. Finish and test each step before moving o
 
 Before you submit, check every item:
 
-- [ ] All 12 pages exist and every link works (no broken links).
+- [ ] All 6 pages exist and every link works (no broken links).
 - [ ] Every page looks right at **1440px** and **375px** (use DevTools device mode). No sideways scrolling.
 - [ ] No errors in the browser console (F12 → Console).
-- [ ] Product cards, category buttons, cart, wishlist and orders are **built with JavaScript** from data.
-- [ ] Opening any dashboard page while logged out sends you to the login page.
-- [ ] Sign up → log out → log in again works, and your cart, wishlist and orders are still there.
-- [ ] Two different users have **separate** carts, wishlists and orders.
-- [ ] Cart totals are correct (test with the example in [section 6](#6-shop-rules-money-stock-orders)).
-- [ ] Out-of-stock products can't be added to the cart.
+- [ ] Product cards and the cart are **built with JavaScript** from data.
+- [ ] Opening the dashboard while logged out sends you to the login page.
+- [ ] Sign up → log in → log out → log in again works, and your cart is still there.
+- [ ] Two different users have **separate** carts.
+- [ ] The cart total is correct (test with the example in [section 6](#6-money)).
 - [ ] All images have `alt` text. No emojis are used as icons.
 - [ ] Your code is neat: good names, indentation, and short comments that explain each section.
 - [ ] Your project is pushed to **GitHub** and live on **GitHub Pages** (or Netlify / Vercel).
@@ -641,14 +480,13 @@ Before you submit, check every item:
 
 Finished early? Try some of these:
 
+- **Category buttons** (All, Electronics, Fashion, Home, Beauty) that work with the search.
+- **Sort** the products by price, low → high and high → low.
+- **Out of stock**: disable the button for products with `stock: 0`.
+- **Quantity** buttons (− 1 +) in the cart.
+- **Show / hide password** button on Sign up and Log in.
+- **Number of items** in the cart next to "Your cart".
 - **Dark mode** toggle that is remembered (`localStorage`).
-- **Price range filter** on the Shop page (min / max inputs).
-- **Pagination**: show 8 products per page with Next / Previous buttons.
-- **Password strength meter** on Sign up (weak / medium / strong).
-- **Promo code** on the cart page: `CARTLY10` takes 10% off the subtotal.
-- **Reduce stock** when an order is placed (hint: you'll need to save stock changes in `localStorage`).
-- **Loading skeletons**: grey placeholder cards while products load.
-- **Write a `README.md`** for your project with a screenshot and a link to the live site.
 
 ---
 

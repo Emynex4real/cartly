@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Cartly</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body class="dashboard-body">
+    <!--
+      DASHBOARD PAGE (only for logged-in users)
+      Design: design/desktop-dashboard.jpg and design/mobile-dashboard.jpg
+      Use the class names and ids given here: js/dashboard.js and
+      css/dashboard.css use them.
+    -->
+
+    <!-- ================= TOP BAR ================= -->
+    <!--
+      <header class="topbar"> with <div class="container topbar-content">:
+      - the logo (link to index.html)
+      - <button id="logout-btn" class="btn btn-outline btn-sm"> with
+        the icon fa-right-from-bracket and "Log out"
+    -->
+
+
+    <main class="container dashboard">
+      <!--
+        h1: Welcome, <span id="first-name"></span>!
+        (JavaScript puts the first name in the span.)
+      -->
+
+
+      <!--
+        <div class="dashboard-columns"> with the two parts below inside it.
+      -->
+
+        <!-- ========== LEFT: PRODUCTS ========== -->
+        <!--
+          <section> with:
+          - a search input: id="search", class="form-control",
+            placeholder "Search products..."
+          - an EMPTY <div class="products-grid" id="products">
+            (dashboard.js builds the cards)
+        -->
+
+
+        <!-- ========== RIGHT: CART ========== -->
+        <!--
+          <aside class="cart-box"> with:
+          - h2 with the icon fa-cart-shopping and "Your cart"
+          - an EMPTY <ul id="cart-list"> (dashboard.js fills it)
+          - <p class="cart-total"> with two spans:
+            "Total" and <span id="cart-total">₦0</span>
+        -->
+
+    </main>
+
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>
