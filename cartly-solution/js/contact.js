@@ -20,53 +20,7 @@
 
 
 // ---------------------------------------------------------
-// STEP 1: Read all the users from localStorage
-// ---------------------------------------------------------
-// localStorage is a small storage box inside the browser. It
-// keeps data even after the page is closed, but it can only
-// keep TEXT. Our users are saved under the key "users".
-// Read: https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
-function getUsers() {
-  // 1. Get the saved text. It is null if nothing was saved yet.
-  const savedText = localStorage.getItem("users");
-
-  // 2. If nothing was saved, give back an empty array
-  if (savedText === null) {
-    return [];
-  }
-
-  // 3. JSON.parse() turns the text back into a real array
-  // Read: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse
-  const users = JSON.parse(savedText);
-  return users;
-}
-
-
-// ---------------------------------------------------------
-// STEP 2: Find the user who is logged in
-// ---------------------------------------------------------
-// When someone logs in, we save their id under "currentUserId".
-function getCurrentUser() {
-  // 1. Get the saved id. It is text, so Number() turns it into a number.
-  const savedId = localStorage.getItem("currentUserId");
-  const currentUserId = Number(savedId);
-
-  // 2. Get every user
-  const users = getUsers();
-
-  // 3. find() gives back the first user with that id.
-  //    If nobody matches, it gives back undefined.
-  // Read: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find
-  const currentUser = users.find((user) => {
-    return user.id === currentUserId;
-  });
-
-  return currentUser;
-}
-
-
-// ---------------------------------------------------------
-// STEP 3: Mobile menu (the hamburger button)
+// STEP 1: Mobile menu (the hamburger button)
 // ---------------------------------------------------------
 // querySelector() finds the FIRST element that matches a CSS selector.
 // Read: https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector
@@ -88,11 +42,14 @@ navToggle.addEventListener("click", () => {
 
 
 // ---------------------------------------------------------
-// STEP 4: Show "My Dashboard" if someone is logged in
+// STEP 2: Show "My Dashboard" if someone is logged in
 // ---------------------------------------------------------
-const loggedInUser = getCurrentUser();
+// login.js saves the user under "currentUser". getItem() gives
+// back null when nothing is saved.
+// Read: https://developer.mozilla.org/en-US/docs/Web/API/Storage/getItem
+const savedUser = localStorage.getItem("currentUser");
 
-if (loggedInUser) {
+if (savedUser !== null) {
   // querySelectorAll() finds EVERY element that matches
   // (the top menu and the mobile menu both have these buttons)
   // Read: https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll
@@ -109,7 +66,7 @@ if (loggedInUser) {
 
 
 // ---------------------------------------------------------
-// STEP 5: Put the current year in the footer
+// STEP 3: Put the current year in the footer
 // ---------------------------------------------------------
 // Read: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getFullYear
 const today = new Date();
@@ -122,7 +79,7 @@ yearText.textContent = currentYear;
 
 
 // ---------------------------------------------------------
-// STEP 6: Show or clear the red error text under an input
+// STEP 4: Show or clear the red error text under an input
 // ---------------------------------------------------------
 // The error element's id must be the input's id + "-error",
 // for example "email" and "email-error".
@@ -140,7 +97,7 @@ function setError(input, message) {
 
 
 // ---------------------------------------------------------
-// STEP 7: Check that an email looks correct
+// STEP 5: Check that an email looks correct
 // ---------------------------------------------------------
 // The pattern below is a "regular expression". It means:
 // some text, then @, then some text, then a dot, then some text.
@@ -153,7 +110,7 @@ function isValidEmail(email) {
 
 
 // ---------------------------------------------------------
-// STEP 8: Get the form and its inputs
+// STEP 6: Get the form and its inputs
 // ---------------------------------------------------------
 const contactForm = document.querySelector("#contact-form");
 const successAlert = document.querySelector("#contact-success");
@@ -165,7 +122,7 @@ const messageInput = document.querySelector("#message");
 
 
 // ---------------------------------------------------------
-// STEP 9: Check the form when it is sent
+// STEP 7: Check the form when it is sent
 // ---------------------------------------------------------
 contactForm.addEventListener("submit", (event) => {
   // stop the page from reloading
@@ -229,7 +186,7 @@ contactForm.addEventListener("submit", (event) => {
 
 
 // ---------------------------------------------------------
-// STEP 10: The FAQ questions (only one open at a time)
+// STEP 8: The FAQ questions (only one open at a time)
 // ---------------------------------------------------------
 const faqs = document.querySelectorAll(".faq");
 

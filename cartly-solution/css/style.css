@@ -485,28 +485,6 @@ button {
   transform: scale(1.05);
 }
 
-.wishlist-btn {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 2; /* keep it above the zoomed image */
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border: none;
-  border-radius: 50%;
-  background: var(--white);
-  color: var(--grey);
-  box-shadow: var(--shadow);
-  transition: var(--transition);
-}
-
-.wishlist-btn:hover,
-.wishlist-btn.active {
-  color: var(--error);
-}
-
 .badge {
   position: absolute;
   top: 12px;
@@ -570,28 +548,6 @@ button {
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--dark);
-}
-
-.add-cart-btn {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: none;
-  border-radius: 8px;
-  background: var(--primary);
-  color: var(--white);
-  transition: var(--transition);
-}
-
-.add-cart-btn:hover {
-  background: var(--primary-dark);
-}
-
-.add-cart-btn:disabled {
-  background: var(--border);
-  color: var(--grey);
-  cursor: not-allowed;
 }
 
 /* ---------- 11. FEATURES (Home) ---------- */
@@ -996,25 +952,6 @@ textarea.form-control {
   min-height: 130px;
 }
 
-/* Input with an icon button inside (show / hide password) */
-.input-wrapper {
-  position: relative;
-}
-
-.input-wrapper .form-control {
-  padding-right: 3rem;
-}
-
-.toggle-password {
-  position: absolute;
-  top: 50%;
-  right: 0.75rem;
-  transform: translateY(-50%);
-  border: none;
-  background: transparent;
-  color: var(--grey);
-}
-
 .error-text {
   display: block;
   min-height: 1.2rem;
@@ -1045,21 +982,6 @@ textarea.form-control {
   color: var(--error);
 }
 
-.checkbox {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-  color: var(--grey);
-}
-
-.checkbox input {
-  accent-color: var(--primary);
-  width: 16px;
-  height: 16px;
-}
-
-.checkbox a,
 .form-link {
   color: var(--primary);
   font-weight: 500;
@@ -1302,34 +1224,4 @@ textarea.form-control {
   .product-img {
     aspect-ratio: 4 / 3;
   }
-}
-
-/* ---------- 20. TOAST (small pop-up message) ---------- */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 2rem;
-  z-index: 500;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.85rem 1.4rem;
-  border-radius: 50px;
-  background: var(--dark);
-  color: var(--white);
-  font-size: 0.9rem;
-  box-shadow: var(--shadow);
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, 20px);
-  transition: var(--transition);
-}
-
-.toast i {
-  color: #4ade80;
-}
-
-.toast.show {
-  opacity: 1;
-  transform: translate(-50%, 0);
 }

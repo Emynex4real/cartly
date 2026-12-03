@@ -19,53 +19,7 @@
 
 
 // ---------------------------------------------------------
-// STEP 1: Read all the users from localStorage
-// ---------------------------------------------------------
-// localStorage is a small storage box inside the browser. It
-// keeps data even after the page is closed, but it can only
-// keep TEXT. Our users are saved under the key "users".
-// Read: https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
-function getUsers() {
-  // 1. Get the saved text. It is null if nothing was saved yet.
-  const savedText = localStorage.getItem("users");
-
-  // 2. If nothing was saved, give back an empty array
-  if (savedText === null) {
-    return [];
-  }
-
-  // 3. JSON.parse() turns the text back into a real array
-  // Read: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse
-  const users = JSON.parse(savedText);
-  return users;
-}
-
-
-// ---------------------------------------------------------
-// STEP 2: Find the user who is logged in
-// ---------------------------------------------------------
-// When someone logs in, we save their id under "currentUserId".
-function getCurrentUser() {
-  // 1. Get the saved id. It is text, so Number() turns it into a number.
-  const savedId = localStorage.getItem("currentUserId");
-  const currentUserId = Number(savedId);
-
-  // 2. Get every user
-  const users = getUsers();
-
-  // 3. find() gives back the first user with that id.
-  //    If nobody matches, it gives back undefined.
-  // Read: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find
-  const currentUser = users.find((user) => {
-    return user.id === currentUserId;
-  });
-
-  return currentUser;
-}
-
-
-// ---------------------------------------------------------
-// STEP 3: Mobile menu (the hamburger button)
+// STEP 1: Mobile menu (the hamburger button)
 // ---------------------------------------------------------
 // querySelector() finds the FIRST element that matches a CSS selector.
 // Read: https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector
@@ -87,11 +41,14 @@ navToggle.addEventListener("click", () => {
 
 
 // ---------------------------------------------------------
-// STEP 4: Show "My Dashboard" if someone is logged in
+// STEP 2: Show "My Dashboard" if someone is logged in
 // ---------------------------------------------------------
-const loggedInUser = getCurrentUser();
+// login.js saves the user under "currentUser". getItem() gives
+// back null when nothing is saved.
+// Read: https://developer.mozilla.org/en-US/docs/Web/API/Storage/getItem
+const savedUser = localStorage.getItem("currentUser");
 
-if (loggedInUser) {
+if (savedUser !== null) {
   // querySelectorAll() finds EVERY element that matches
   // (the top menu and the mobile menu both have these buttons)
   // Read: https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll
@@ -108,7 +65,7 @@ if (loggedInUser) {
 
 
 // ---------------------------------------------------------
-// STEP 5: Put the current year in the footer
+// STEP 3: Put the current year in the footer
 // ---------------------------------------------------------
 // Read: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getFullYear
 const today = new Date();
@@ -121,7 +78,7 @@ yearText.textContent = currentYear;
 
 
 // ---------------------------------------------------------
-// STEP 6: Check that an email looks correct
+// STEP 4: Check that an email looks correct
 // ---------------------------------------------------------
 // The pattern below is a "regular expression". It means:
 // some text, then @, then some text, then a dot, then some text.
@@ -134,7 +91,7 @@ function isValidEmail(email) {
 
 
 // ---------------------------------------------------------
-// STEP 7: The newsletter form
+// STEP 5: The newsletter form
 // ---------------------------------------------------------
 const newsletterForm = document.querySelector(".newsletter-form");
 const newsletterInput = newsletterForm.querySelector("input");
@@ -159,7 +116,7 @@ newsletterForm.addEventListener("submit", (event) => {
 
 
 // ---------------------------------------------------------
-// STEP 8: Show a number as Naira, e.g. 85000 -> "₦85,000"
+// STEP 6: Show a number as Naira, e.g. 85000 -> "₦85,000"
 // ---------------------------------------------------------
 function formatPrice(amount) {
   // toLocaleString() adds the commas
@@ -170,7 +127,7 @@ function formatPrice(amount) {
 
 
 // ---------------------------------------------------------
-// STEP 9: Build the 5 star icons for a rating
+// STEP 7: Build the 5 star icons for a rating
 // ---------------------------------------------------------
 // A rating of 4.6 gives 4 full stars and 1 half star.
 function createStars(rating) {
@@ -197,7 +154,7 @@ function createStars(rating) {
 
 
 // ---------------------------------------------------------
-// STEP 10: Build the HTML for ONE product card
+// STEP 8: Build the HTML for ONE product card
 // ---------------------------------------------------------
 // We use a template literal (text inside backticks). Anything
 // inside ${ } is replaced by its value.
@@ -218,14 +175,12 @@ function createProductCard(product) {
   return `
     <article class="product-card">
       ${badge}
-      <a href="product.html?id=${product.id}" class="product-img">
+      <div class="product-img">
         <img src="${product.image}" alt="${product.name}" />
-      </a>
+      </div>
       <div class="product-info">
         <p class="product-category">${product.category}</p>
-        <h3 class="product-name">
-          <a href="product.html?id=${product.id}">${product.name}</a>
-        </h3>
+        <h3 class="product-name">${product.name}</h3>
         <div class="rating">
           ${stars}
           <span>(${product.reviews})</span>
@@ -241,7 +196,7 @@ function createProductCard(product) {
 
 
 // ---------------------------------------------------------
-// STEP 11: Show the featured products on the page
+// STEP 9: Show the featured products on the page
 // ---------------------------------------------------------
 const featuredGrid = document.querySelector("#featured-products");
 
@@ -265,7 +220,7 @@ function showFeaturedProducts(products) {
 
 
 // ---------------------------------------------------------
-// STEP 12: Load the products with fetch()
+// STEP 10: Load the products with fetch()
 // ---------------------------------------------------------
 // fetch() asks for a file. The answer takes a moment to arrive,
 // so we use .then() to say what to do when it is ready.
